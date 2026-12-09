@@ -1,5 +1,9 @@
 import numpy as np
-from .grid_model import MicrogridEnvironment
+from .grid_model import (
+    OVERLOAD_PENALTY_PKR_PER_KW2,
+    UNMET_ENERGY_PENALTY_PKR_PER_KWH,
+    MicrogridEnvironment,
+)
 
 
 class ArtificialBeeColony:
@@ -59,13 +63,17 @@ class ArtificialBeeColony:
         energy_cost = float(np.sum(hourly_load * self.env.tariff))
 
         overloads = np.maximum(0.0, hourly_load - self.env.transformer_limit)
-        overload_penalty = float(np.sum(overloads ** 2) * 50.0)
+        overload_penalty = float(
+            np.sum(overloads**2) * OVERLOAD_PENALTY_PKR_PER_KW2
+        )
 
         unmet_kwh = sum(
             max(0.0, float(v["required_kwh"]) - float(np.sum(schedule[i])))
             for i, v in enumerate(self.env.vehicles)
         )
-        total_objective = energy_cost + overload_penalty + (unmet_kwh * 100.0)
+        total_objective = (
+            energy_cost + overload_penalty + unmet_kwh * UNMET_ENERGY_PENALTY_PKR_PER_KWH
+        )
         return total_objective, energy_cost, float(np.max(hourly_load)), unmet_kwh
 
     def _mutate_neighbor(self, foods: np.ndarray, idx: int) -> np.ndarray:

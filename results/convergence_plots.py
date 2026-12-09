@@ -20,7 +20,7 @@ def run_tuning():
 
     plt.title("ABC EV Charging Cost Convergence Across Abandonment Limits")
     plt.xlabel("Iteration")
-    plt.ylabel("Best Objective Score ($ + Penalties)")
+    plt.ylabel("Best Objective Score (PKR + Penalties)")
     plt.legend()
     plt.grid(True, alpha=0.3)
     plt.tight_layout()

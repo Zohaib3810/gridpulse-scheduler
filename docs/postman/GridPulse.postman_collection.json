@@ -23,7 +23,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test('returns 200', function () { pm.response.to.have.status(200); });",
-              "pm.test('contains 24-hour tariff', function () { const body = pm.response.json(); pm.expect(body.default_tariff_24h).to.have.lengthOf(24); });"
+              "pm.test('contains PKR 24-hour tariffs', function () { const body = pm.response.json(); pm.expect(body.currency).to.eql('PKR'); pm.expect(body.tariff_24h).to.have.lengthOf(24); pm.expect(body.default_tariff_24h).to.have.lengthOf(24); pm.expect(body.tariff_24h[0]).to.be.above(1); });"
             ]
           }
         }
@@ -33,9 +33,7 @@
       "name": "POST Optimize Charging",
       "request": {
         "method": "POST",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" }
-        ],
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"vehicles\": [\n    {\n      \"id\": \"EV-1\",\n      \"arrival\": 18,\n      \"departure\": 7,\n      \"required_kwh\": 20.0\n    }\n  ],\n  \"transformer_limit_kw\": 15.0,\n  \"colony_size\": 30,\n  \"iterations\": 120,\n  \"limit\": 25\n}",
@@ -56,7 +54,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test('returns 200', function () { pm.response.to.have.status(200); });",
-              "pm.test('returns optimization and baseline data', function () { const body = pm.response.json(); pm.expect(body.status).to.be.a('string'); pm.expect(body.schedule_matrix).to.have.lengthOf(1); pm.expect(body.tariff_24h).to.have.lengthOf(24); pm.expect(body.greedy_baseline).to.have.property('total_cost'); });"
+              "pm.test('returns PKR optimization and baseline data', function () { const body = pm.response.json(); pm.expect(body.status).to.be.a('string'); pm.expect(body.currency).to.eql('PKR'); pm.expect(body.schedule_matrix).to.have.lengthOf(1); pm.expect(body.tariff_24h).to.have.lengthOf(24); pm.expect(body.greedy_baseline).to.have.property('total_cost'); });"
             ]
           }
         }

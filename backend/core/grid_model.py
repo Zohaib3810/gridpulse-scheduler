@@ -1,11 +1,16 @@
 ﻿
 import numpy as np
 
+CURRENCY_CODE = "PKR"
+OVERLOAD_PENALTY_PKR_PER_KW2 = 14_000.0
+UNMET_ENERGY_PENALTY_PKR_PER_KWH = 28_000.0
+
+# Illustrative rates converted from the original profile at PKR 280 per USD.
 DEFAULT_TARIFF_24H = [
-    0.08, 0.07, 0.07, 0.07, 0.08, 0.10,
-    0.14, 0.16, 0.15, 0.13, 0.12, 0.12,
-    0.13, 0.14, 0.16, 0.20, 0.28, 0.34,
-    0.35, 0.32, 0.26, 0.18, 0.12, 0.09
+    22.40, 19.60, 19.60, 19.60, 22.40, 28.00,
+    39.20, 44.80, 42.00, 36.40, 33.60, 33.60,
+    36.40, 39.20, 44.80, 56.00, 78.40, 95.20,
+    98.00, 89.60, 72.80, 50.40, 33.60, 25.20,
 ]
 
 

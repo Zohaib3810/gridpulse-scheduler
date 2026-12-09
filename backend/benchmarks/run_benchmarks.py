@@ -8,7 +8,7 @@ from backend.benchmarks.baselines import greedy_asap_schedule, random_valid_sche
 def generate_benchmark_report():
     lines = [
         "# GridPulse Benchmark Comparison Report\n",
-        "| Scenario | Method | Total Bill ($) | Peak Load (kW) | Transformer Cap (kW) | Cost Savings vs Greedy |",
+        "| Scenario | Method | Total Bill (PKR) | Peak Load (kW) | Transformer Cap (kW) | Cost Savings vs Greedy |",
         "| :--- | :--- | :---: | :---: | :---: | :---: |",
     ]
 
@@ -25,13 +25,13 @@ def generate_benchmark_report():
         savings_pct = ((greedy["total_cost"] - abc["total_cost"]) / greedy["total_cost"]) * 100
 
         lines.append(
-            f"| {sc['name']} | Greedy ASAP | ${greedy['total_cost']:.2f} | {greedy['peak_load_kw']} kW | {sc['transformer_limit_kw']} kW | — |"
+            f"| {sc['name']} | Greedy ASAP | PKR {greedy['total_cost']:,.2f} | {greedy['peak_load_kw']} kW | {sc['transformer_limit_kw']} kW | — |"
         )
         lines.append(
-            f"| {sc['name']} | Random (3k) | ${rand['total_cost']:.2f} | {rand['peak_load_kw']} kW | {sc['transformer_limit_kw']} kW | {((greedy['total_cost'] - rand['total_cost']) / greedy['total_cost']) * 100:.1f}% |"
+            f"| {sc['name']} | Random (3k) | PKR {rand['total_cost']:,.2f} | {rand['peak_load_kw']} kW | {sc['transformer_limit_kw']} kW | {((greedy['total_cost'] - rand['total_cost']) / greedy['total_cost']) * 100:.1f}% |"
         )
         lines.append(
-            f"| {sc['name']} | **ABC Swarm** | **${abc['total_cost']:.2f}** | **{abc['peak_load_kw']} kW** | {sc['transformer_limit_kw']} kW | **{savings_pct:.1f}%** |"
+            f"| {sc['name']} | **ABC Swarm** | **PKR {abc['total_cost']:,.2f}** | **{abc['peak_load_kw']} kW** | {sc['transformer_limit_kw']} kW | **{savings_pct:.1f}%** |"
         )
 
     os.makedirs("results", exist_ok=True)

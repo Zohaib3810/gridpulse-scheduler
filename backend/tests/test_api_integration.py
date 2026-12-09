@@ -1,5 +1,7 @@
 from fastapi.testclient import TestClient
 from backend.api.main import app
+from backend.core.grid_model import DEFAULT_TARIFF_24H
+from backend.benchmarks.scenarios import RESIDENTIAL_TARIFF_24H
 
 client = TestClient(app)
 
@@ -11,7 +13,14 @@ def test_get_scenarios_endpoint():
     assert "scenarios" in data
     assert "tariff_24h" in data
     assert len(data["tariff_24h"]) == 24
+    assert data["currency"] == "PKR"
+    assert data["tariff_24h"][0] == 22.4
+    assert max(data["tariff_24h"]) == 98.0
     assert len(data["scenarios"]) >= 1
+
+
+def test_default_and_residential_tariffs_match():
+    assert RESIDENTIAL_TARIFF_24H == DEFAULT_TARIFF_24H
 
 
 def test_optimize_charging_valid_fleet():
@@ -31,6 +40,7 @@ def test_optimize_charging_valid_fleet():
 
     body = response.json()
     assert body["status"] == "success"
+    assert body["currency"] == "PKR"
     assert body["unmet_energy_kwh"] == 0.0
     assert len(body["hourly_load_kw"]) == 24
     assert len(body["schedule_matrix"]) == 3
@@ -43,6 +53,14 @@ def test_optimize_charging_rejects_empty_fleet():
         "vehicles": [],
     }
     response = client.post("/api/optimize-charging", json=payload)
+    assert response.status_code == 400
+
+
+def test_optimize_charging_rejects_missing_fleet():
+    response = client.post(
+        "/api/optimize-charging",
+        json={"transformer_limit_kw": 15.0},
+    )
     assert response.status_code == 400
 
 

@@ -1,5 +1,9 @@
 ﻿import numpy as np
-from backend.core.grid_model import MicrogridEnvironment
+from backend.core.grid_model import (
+    OVERLOAD_PENALTY_PKR_PER_KW2,
+    UNMET_ENERGY_PENALTY_PKR_PER_KWH,
+    MicrogridEnvironment,
+)
 
 
 def greedy_asap_schedule(env: MicrogridEnvironment) -> dict:
@@ -49,7 +53,11 @@ def random_valid_schedule(env: MicrogridEnvironment, samples: int = 3000) -> dic
             max(0.0, float(v["required_kwh"]) - float(np.sum(sched[i])))
             for i, v in enumerate(env.vehicles)
         )
-        obj = cost + float(np.sum(overloads ** 2) * 50.0) + (unmet * 100.0)
+        obj = (
+            cost
+            + float(np.sum(overloads**2) * OVERLOAD_PENALTY_PKR_PER_KW2)
+            + unmet * UNMET_ENERGY_PENALTY_PKR_PER_KWH
+        )
 
         if obj < best_obj:
             best_obj = obj

@@ -1,16 +1,13 @@
-﻿# Time-of-Use ($/kWh) tariff profiles
-RESIDENTIAL_TARIFF_24H = [
-    0.08, 0.07, 0.07, 0.07, 0.08, 0.10,
-    0.14, 0.16, 0.15, 0.13, 0.12, 0.12,
-    0.13, 0.14, 0.16, 0.20, 0.28, 0.34,
-    0.35, 0.32, 0.26, 0.18, 0.12, 0.09
-]
+# Illustrative PKR/kWh rates converted from the original profile at PKR 280/USD.
+from backend.core.grid_model import DEFAULT_TARIFF_24H
+
+RESIDENTIAL_TARIFF_24H = DEFAULT_TARIFF_24H
 
 COMMERCIAL_SOLAR_TARIFF_24H = [
-    0.12, 0.11, 0.11, 0.11, 0.12, 0.14,
-    0.16, 0.15, 0.12, 0.09, 0.07, 0.06,
-    0.06, 0.07, 0.09, 0.14, 0.24, 0.32,
-    0.34, 0.30, 0.22, 0.16, 0.14, 0.13
+    33.60, 30.80, 30.80, 30.80, 33.60, 39.20,
+    44.80, 42.00, 33.60, 25.20, 19.60, 16.80,
+    16.80, 19.60, 25.20, 39.20, 67.20, 89.60,
+    95.20, 84.00, 61.60, 44.80, 39.20, 36.40,
 ]
 
 PRESET_SCENARIOS = [
